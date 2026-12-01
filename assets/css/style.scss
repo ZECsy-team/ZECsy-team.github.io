@@ -1019,3 +1019,11 @@ body {
 .zv-card:hover::before { background: #f00; }
 .zv-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .zv-card.is-playing::before, .zv-card.is-playing::after { display: none; }
+
+.zoom-image {
+  transition: transform 0.3s ease;
+}
+
+.zoom-image:hover {
+  transform: scale(1.15);
+}
