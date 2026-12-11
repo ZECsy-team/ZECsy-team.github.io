@@ -1,0 +1,194 @@
+---
+layout: none
+---
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="description" content="A receiver prepares a Zodl swap quote, a sender pays the deposit, and shielded ZEC arrives.">
+        <title>Using Swap Deposits to Get Paid Privately: A ZECsy Guide</title>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+        <meta property="og:url" content="{{ page.url }}">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Violet's ZECsy Guide to Getting Paid Privately with Swap Deposits">
+        <meta property="og:description" content="A receiver prepares a Zodl swap quote, a sender pays the deposit, and shielded ZEC arrives.">
+        <meta property="og:image" content="{% link guides/for-sellers/swap-deposit/title-slide.png %}">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta property="twitter:domain" content="{{ site.url | split: "/" | last }}">
+        <meta property="twitter:url" content="{{ page.url }}">
+        <meta name="twitter:title" content="Violet's ZECsy Guide to Getting Paid Privately with Swap Deposits">
+        <meta name="twitter:description" content="A receiver prepares a Zodl swap quote, a sender pays the deposit, and shielded ZEC arrives.">
+        <meta name="twitter:image" content="{% link guides/for-buyers/quick-start/title-slide.png %}">
+        <style>
+:root{--bg:#fff4fa;--card:#ffffff;--ink:#2a1030;--muted:#6d4f78;--pink:#e6197f;--violet:#7a2bd6;--gold:#f5a800;--line:#f1cfe3;--shadow:rgba(122,43,214,.18);
+    box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0a24;--card:#2a1238;--ink:#fff0fa;--muted:#cfaadd;--pink:#ff4fa3;--violet:#b98cff;--gold:#ffc83d;--line:#4a2560;--shadow:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#1a0a24;--card:#2a1238;--ink:#fff0fa;--muted:#cfaadd;--pink:#ff4fa3;--violet:#b98cff;--gold:#ffc83d;--line:#4a2560;--shadow:rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;overflow:hidden;
+    background-image:radial-gradient(circle at 12% 18%,rgba(230,25,127,.16),transparent 38%),radial-gradient(circle at 90% 85%,rgba(122,43,214,.18),transparent 40%)}
+#deck{height:100%;height:100vh;height:100dvh;display:flex;flex-direction:column}
+.stage{flex:1;position:relative;min-height:0}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:clamp(18px,4vw,56px) clamp(18px,7vw,110px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.slide>:first-child{margin-top:auto}
+.slide>:last-child{margin-bottom:auto}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;align-self:flex-start;background:var(--pink);color:#fff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(.7rem,1.6vw,.9rem);padding:.35em .9em;border-radius:99px;margin-bottom:.9rem}
+h1{font-size:clamp(2.4rem,9vw,6rem);line-height:.95;margin:0 0 .4em;background:linear-gradient(90deg,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.7rem,5vw,3.2rem);line-height:1.05;margin:0 0 .5em}
+p,li{font-size:clamp(1rem,2.2vw,1.45rem);line-height:1.45;margin:.3em 0}
+.lead{font-size:clamp(1.1rem,2.8vw,1.8rem);color:var(--muted);max-width:30em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:1rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px 18px;box-shadow:0 8px 22px var(--shadow)}
+.card b{color:var(--pink)}
+.card .n{display:inline-grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--gold);color:#2a1030;font-weight:700;margin-bottom:.4rem}
+.card p{font-size:clamp(.95rem,1.8vw,1.15rem);margin:.2em 0}
+ol.steps{padding:0;list-style:none;counter-reset:s;max-width:40em}
+ol.steps li{counter-increment:s;position:relative;padding-left:3rem;margin:.7em 0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1rem}
+.note{background:var(--card);border-left:8px solid var(--gold);border-radius:14px;padding:12px 18px;margin-top:1rem;max-width:40em;font-size:clamp(.95rem,1.9vw,1.2rem)}
+.big{font-size:clamp(1.4rem,4vw,2.4rem);font-weight:700;color:var(--pink)}
+code{background:var(--line);padding:.1em .45em;border-radius:8px;font-size:.9em}
+a{color:var(--violet);font-weight:600}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:1rem}
+.flow span{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:.5em 1em;font-weight:600;font-size:clamp(.9rem,2vw,1.2rem)}
+.flow i{font-style:normal;color:var(--pink);font-weight:700;font-size:1.4rem}
+.flow .z{background:var(--gold);color:#2a1030;border-color:var(--gold)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px clamp(14px,4vw,40px);background:var(--card);border-top:2px solid var(--line)}
+.bar button{font-family:inherit;font-weight:700;font-size:1rem;border:0;border-radius:99px;padding:.6em 1.3em;background:linear-gradient(90deg,var(--pink),var(--violet));color:#fff;cursor:pointer}
+.bar button:disabled{opacity:.35;cursor:default}
+.prog{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .3s}
+.cnt{font-weight:600;color:var(--muted);min-width:3.5em;text-align:right}
+@media (max-height:520px){.slide{padding-top:14px;padding-bottom:14px}h1{font-size:clamp(2rem,14vh,4rem);margin-bottom:.2em}h2{font-size:1.6rem;margin-bottom:.3em}p,li{font-size:1rem;line-height:1.35}.lead{font-size:1.05rem}.note{margin-top:.6rem;padding:8px 14px}.cards{margin-top:.5rem}}
+        </style>
+    </head>
+    <body>
+        <div id="deck">
+            <div class="stage">
+
+                <section class="slide" id="s1">
+                    <span class="tag">A ZECsy companion guide</span>
+<h1>Using swap deposits to get paid privately</h1>
+<p class="lead">The receiver (seller) sets up a quote.<br />The sender (buyer) pays it.<br />Shielded ZEC lands in the receiver’s Zodl wallet.</p>
+<div class="flow"><span>Receiver quotes a deposit</span><i>&rarr;</i><span>Sender pays</span><i>&rarr;</i><span class="z">Receiver gets shielded ZEC</span></div>
+<p style="color:var(--muted);font-size:1rem;margin-top:1.4rem">Use &larr; &rarr; keys or the buttons. Interactive explainer by <a href="https://VioletRollergirl.com" target="_blank">Violet Rollergirl</a>, founder of <a href="https://zecsy.com" target="_blank">ZECsy.com</a>.</p>
+                </section>
+
+                <section class="slide" id="s2">
+                    <span class="tag">Before you start</span>
+<h2>Two people, two roles</h2><div class="cards">
+    <div class="card"><p class="big">Receiver (seller)</p><p>Has Zodl installed from <a href="https://zodl.com" target="_blank" rel="noopener">ZODL.com</a>, and a second wallet app, such as <a href="https://cakewallet.com" target="_blank">Cake Wallet</a>.</p></div>
+<div class="card"><p class="big">Sender (buyer)</p><p>Has crypto in a wallet or exchange account that allows withdrawals to outside addresses.</p></div>
+<div class="card"><p class="big">Second wallet</p><p>Controlled by the receiver, and able to hold the coin the sender will use. Its receive address becomes the swap deposit's refund address.</p></div>
+<div class="card"><p class="big">Agree on</p><p>The coin, the network, and the amount. “USDC on Ethereum” and “USDC on Solana” are different.</p></div>
+</div><div class="note">See <a href="https://violetrollergirl.com/resources/for-providers/using-cryptocurrency/wallet-apps/" target="_blank">Violet Rollergirl's guide to wallet apps</a> for suggestions. Swaps run through a decentralized exchange, like <a href="https://near.com/terms" target="_blank" rel="noopener">NEAR Intents (see its terms)</a>. Neither person needs a NEAR account.</div>
+                </section>
+
+                <section class="slide" id="s3">
+                    <span class="tag">Receiver, step 1</span>
+<h2>Prepare the swap quote</h2><ol class="steps">
+<li>Open Zodl and tap <b>Swap</b>.</li>
+<li>Choose the <b>coin and network</b> the sender will pay with. (For crypto-hostile buyers using <a href="https://violetrollergirl.com/resources/for-clients/using-cryptocurrency/cashapp/#send-usdc-from-cashapp" target="_blank">CashApp, choose USDC on Ethereum</a>.)</li>
+<li>Enter the <b>amount</b> the sender will send.</li>
+<li>Enter a <b>refund address</b>: the receive address of <i>your own second wallet</i>, for the same coin on the same network. Don’t use the sender’s address.</li>
+<li><b>Review</b> the quote, including the ZEC you’ll get and the slippage (how far the price may move), then <b>confirm</b>.</li>
+</ol><div class="note">If a swap fails, the refund goes to the refund address. Make sure it’s an address <em>you</em> control. (Not the sender!)</div>
+                </section>
+
+                <section class="slide" id="s4">
+                    <span class="tag">Receiver, step 2</span>
+<h2>Share the deposit address</h2>
+<p class="lead">Zodl shows a one-time deposit address and QR code for this swap.</p><ol class="steps">
+<li>Share the <strong>deposit address</strong> or QR code with the sender (buyer) through a private channel, like <a href="https://violetrollergirl.com/resources/for-clients/messaging-discreetly/" target="_blank" rel="noopener">encrypted messaging</a>.</li>
+<li>Include the <b>exact amount</b>, the <b>coin</b>, and the <b>network</b>.</li>
+<li>Read back the first and last few characters of the address to confirm the sender has the right one, and double check the sending network.</li>
+</ol><div class="note">This deposit address works only for this swap deposit payment, and expires in <b>24 hours</b>. Don’t reuse the same address later.</div>
+                </section>
+
+                <section class="slide" id="s5">
+                    <span class="tag">Sender, step 1</span>
+<h2>Send the deposit</h2><ol class="steps">
+<li>In your wallet or exchange, choose <b>Send</b> or <b>Withdraw</b>.</li>
+<li>Scan the QR code, or paste the <b>deposit address</b> the receiver (seller) gave you.</li>
+<li>Select the <b>same network</b> the receiver named.</li>
+<li>Send the <b>exact amount</b> of the correct coin. Do not convert currencies yourself. Check what will <i>arrive</i> after any withdrawal fee.</li>
+<li>Tell the receiver it’s sent. They tap <b>I’ve sent the funds</b> in Zodl.</li>
+</ol><div class="note">Your payment is visible on the sending blockchain. The ZEC goes to a fresh shielded address in the receiver’s (seller's) Zodl wallet, so nothing about their Zcash balance, history, or addresses shows on the blockchain.</div>
+                </section>
+
+                <section class="slide" id="s6">
+                    <span class="tag">Receiver, step 3</span>
+<h2>Optionally, track the swap</h2>
+<p class="lead">It usually takes a few minutes, sometimes longer.</p><ol class="steps">
+<li>Check the <b>Activity</b> list in Zodl.</li>
+<li>Tap the swap and copy its <b>deposit address</b>.</li>
+<li>Paste it into the search box on the <a href="https://explorer.near-intents.org/" target="_blank" rel="noopener">NEAR Intents Explorer</a>. The sender can look it up too.</li>
+<li>Watch for deposit confirmation, then processing. When it finishes, the ZEC appears in your wallet.</li>
+</ol><div class="note">More help: <a href="https://support.zodl.com/article/11-checking-swap-status" target="_blank" rel="noopener">checking swap status</a>.</div>
+                </section>
+
+                <section class="slide" id="s7">
+                    <span class="tag">If something goes wrong</span>
+<h2>Don’t panic, and don’t resend blindly</h2><div class="cards">
+<div class="card"><p class="big">Sent too little</p><p>The sender sends the rest to the same deposit address before the swap expiration deadline.</p></div>
+<div class="card"><p class="big">Sent too much</p><p>The swap completes. The extra goes to the refund address, so the receiver can pass it back.</p></div>
+<div class="card"><p class="big">Swap "failed"</p><p>The receiver still gets the funds, but as the original coin in their second wallet. The sender still paid, even if the swap fails.</p></div>
+<div class="card"><p class="big">Wrong coin or network</p><p>The receiver asks NEAR for a manual refund. Funds worth $300 or more can generally be recovered; smaller amounts may be lost.</p></div>
+</div><div class="note">Manual refunds go through <a href="https://near.com/support?partner=zodl" target="_blank" rel="noopener">NEAR support</a>. Include the deposit address. Allow up to a couple of days after the 24-hour window. See <a href="https://support.zodl.com/article/10-refunding-a-swap" target="_blank" rel="noopener">Zodl’s refund guide</a>.</div>
+                </section>
+
+                <section class="slide" id="s8">
+                    <span class="tag">Stay safe</span>
+<h2>Check before you send</h2><div class="cards">
+<div class="card"><p>✅ The coin <em>and</em> network match on both sides.</p></div>
+<div class="card"><p>✅ The sender has the address from <em>this</em> swap, not an old one.</p></div>
+<div class="card"><p>✅ The full, exact amount will arrive after fees.</p></div>
+<div class="card"><p>✅ The refund address belongs to the receiver. Nobody shares a recovery phrase.</p></div>
+</div><p class="big" style="margin-top:1.4rem">Privacy is ZECsy 💖</p>
+<p>More info at <a href="https://zecsy.com" target="_blank" rel="noopener">ZECsy.com</a>. Detailed <a href="https://VioletRollergirl.com/resources/for-providers/using-cryptocurrency/">seller guides</a> courtesy <a href="https://VioletRollergirl.com/">Violet Rollergirl</a>.</p>
+<p style="color:var(--muted);font-size:.95rem">Educational only, not financial advice.<br />Fees, limits, and menus change, so check your app’s screens.<br /><a href="https://VioletRollergirl.com/links-group/tip-me/" target="_blank" rel="noopener">Tips and donations accepted</a>.</p>
+                </section>
+
+            </div>
+            <div class="bar">
+                <button id="prev">&larr; Back</button>
+                <div class="prog"><div id="pf"></div></div>
+                <span class="cnt" id="cnt"></span>
+                <button id="next">Next &rarr;</button>
+            </div>
+        </div>
+        <script>
+            (function(){
+                var slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
+                var prev=document.getElementById('prev'),next=document.getElementById('next');
+                function idxFromHash(){var h=(location.hash||'').replace('#','');var k=slides.findIndex(function(s){return s.id===h});return k<0?0:k}
+                function show(n){
+                    i=Math.max(0,Math.min(slides.length-1,n));
+                    slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+                    document.getElementById('pf').style.width=((i+1)/slides.length*100)+'%';
+                    document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;
+                    prev.disabled=i===0;next.disabled=i===slides.length-1;
+                    try{history.replaceState(null,'','#'+slides[i].id)}catch(e){}
+                }
+                prev.onclick=function(){show(i-1)};next.onclick=function(){show(i+1)};
+                document.addEventListener('keydown',function(e){
+                    var cur=slides[i],atEnd=cur.scrollTop+cur.clientHeight>=cur.scrollHeight-4,atTop=cur.scrollTop<=4;
+                    if(e.key===' '||e.key==='PageDown'){e.preventDefault();if(atEnd)show(i+1);else cur.scrollBy({top:cur.clientHeight*.85,behavior:'smooth'})}
+                    else if(e.key==='PageUp'){e.preventDefault();if(atTop)show(i-1);else cur.scrollBy({top:-cur.clientHeight*.85,behavior:'smooth'})}
+                    else if(e.key==='ArrowRight'){e.preventDefault();show(i+1)}
+                    else if(e.key==='ArrowLeft'){show(i-1)}
+                    else if(e.key==='Home'){show(0)}else if(e.key==='End'){show(slides.length-1)}});
+                var sx=null,sy=null;
+                document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+                document.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx,v=e.changedTouches[0].clientY-sy;if(Math.abs(d)>60&&Math.abs(d)>Math.abs(v)*1.5)show(i+(d<0?1:-1));sx=null});
+                window.addEventListener('hashchange',function(){show(idxFromHash())});
+                show(idxFromHash());
+            })();
+        </script>
+    </body>
+</html>
