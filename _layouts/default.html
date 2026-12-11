@@ -1,32 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% if page.title %}{% assign page_title = page.title | append: " — " | append: site.title %}{% else %}{% assign page_title = site.title | append: " — " | append: site.tagline %}{% endif %}
-  {% assign page_description = page.description | default: site.description | strip_newlines | strip %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if page.title %}{% assign page_title = page.title | append: " — " | append: site.title %}{% else %}{% assign page_title = site.title | append: " — " | append: site.tagline %}{% endif %}
+    {% assign page_description = page.description | default: site.description | strip_newlines | strip %}
 
-  <title>{{ page_title }}</title>
-  <meta name="description" content="{{ page_description }}">
-  {% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ page_description }}">
+    {% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ page_title }}">
-  <meta property="og:description" content="{{ page_description }}">
-  <meta property="og:url" content="{% link index.html %}">
-  <meta property="og:image" content="{% link assets/img/team.jpg %}">
-  <meta name="twitter:card" content="summary">
-  {% if site.twitter_handle != "" %}<meta name="twitter:site" content="@{{ site.twitter_handle }}">{% endif %}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:url" content="{% link index.html %}">
+    <meta property="og:image" content="{% link assets/img/team.jpg %}">
+    <meta name="twitter:card" content="summary">
+    {% if site.twitter_handle != "" %}<meta name="twitter:site" content="@{{ site.twitter_handle }}">{% endif %}
 
-  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/logo.svg' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/logo.svg' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
-  {{ content }}
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
-  {% for script in page.extra_js %}
-  <script src="{{ script | relative_url }}"></script>
-  {% endfor %}
+    <main class="page">
+        {{ content }}
+        <footer class="footer">
+            <p>ZECsy &middot; Copyright &copy; by <a href="https://VioletRollergirl.com/">Violet Rollergirl</a> {{ "now" | date: "%Y" }}. All rights reserved.</p>
+        </footer>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+    {% for script in page.extra_js %}
+    <script src="{{ script | relative_url }}"></script>
+    {% endfor %}
 </body>
 </html>
