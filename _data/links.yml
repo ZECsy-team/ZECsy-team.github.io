@@ -8,12 +8,12 @@
   url: "https://openzcash.org/wallets/"
   icon: "wallet"
 
-- title: "Zcash Guides (for Sellers)"
-  subtitle: "Get set up to accept Zcash, step by step"
-  url: "https://violetrollergirl.com/resources/for-providers/using-cryptocurrency/"
+- title: "Sellers: Get paid privately"
+  subtitle: "Get set up to accept deposits or full payments from buyers"
+  url: "/guides/for-sellers/swap-deposit/"
   icon: "storefront"
 
-- title: "Zcash Guides (for Buyers)"
+- title: "Buyers: surveillance-free spending"
   subtitle: "Learn how to buy, shield, and spend Zcash"
   url: "/guides/for-buyers/quick-start/"
   icon: "book"
