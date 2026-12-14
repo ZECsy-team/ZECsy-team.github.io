@@ -18,6 +18,11 @@
   url: "/guides/for-buyers/quick-start/"
   icon: "book"
 
+- title: "Sex workers: Pay for an (escorting) ad anonymously"
+  subtitle: "Learn how to buy, shield, and pay any Bitcoin address with CrossPay"
+  url: "/guides/for-sellers/paying-for-your-ad/"
+  icon: "book"
+
 - title: "Accept Zcash at Your Business"
   subtitle: "CipherPay merchant & point-of-sale tools"
   url: "https://cipherpay.app"
