@@ -75,18 +75,29 @@ layout: default
 </script>
 
 <nav id="links" class="links" aria-label="ZECsy links">
-    {% for link in site.data.links %}
-    {% if link.internal %}{% assign link_url = link.url | relative_url %}{% else %}{% assign link_url = link.url %}{% endif %}
-    <a class="link-card{% if link.tbd %} link-card--tbd{% endif %}"
-       href="{{ link_url }}"
-       {% unless link.tbd or link.internal %}target="_blank" rel="noopener"{% endunless %}>
-        <span class="link-card__icon">{% include icons/{{ link.icon }}.svg %}</span>
-        <span class="link-card__text">
-            <span class="link-card__title">{{ link.title }}{% if link.tbd %} <em>(coming soon)</em>{% endif %}</span>
-            <span class="link-card__subtitle">{{ link.subtitle }}</span>
-        </span>
-        <svg class="link-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-    </a>
+    {% for group in site.data.links %}
+    {% assign group_id = group.title | slugify %}
+    <section class="link-group" aria-labelledby="group-{{ group_id }}">
+        <h2 class="link-group__title" id="group-{{ group_id }}">{{ group.title }}</h2>
+        {% if group.description %}
+        <p class="link-group__description">{{ group.description }}</p>
+        {% endif %}
+        <div class="link-group__items">
+            {% for link in group.links %}
+            {% if link.internal %}{% assign link_url = link.url | relative_url %}{% else %}{% assign link_url = link.url %}{% endif %}
+            <a class="link-card{% if link.tbd %} link-card--tbd{% endif %}"
+               href="{{ link_url }}"
+               {% unless link.tbd or link.internal %}target="_blank" rel="noopener"{% endunless %}>
+                <span class="link-card__icon">{% include icons/{{ link.icon }}.svg %}</span>
+                <span class="link-card__text">
+                    <span class="link-card__title">{{ link.title }}{% if link.tbd %} <em>(coming soon)</em>{% endif %}</span>
+                    <span class="link-card__subtitle">{{ link.subtitle }}</span>
+                </span>
+                <svg class="link-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
     {% endfor %}
 </nav>
 

@@ -1,40 +1,68 @@
-# Link buttons, shown in order.
-# icon: one of the SVGs in _includes/icons/ (book, wallet, pos, shirt, pin)
-# Set url to "#" and tbd: true for links that aren't live yet.
-# Set internal: true for pages on this site, so they open in the same tab.
+# Link buttons, organised into groups. Groups and links are shown in order.
+#
+# Each group has:
+#   title:        heading shown above the group (required)
+#   description:  optional one-line blurb under the heading
+#   links:        list of link buttons (required)
+#
+# Each link has:
+#   title, subtitle, url, icon
+#   icon:         one of the SVGs in _includes/icons/
+#                 (wallet, storefront, shopping-bag, credit-card, eye-off, pos, shirt, pin)
+#   internal:     true for pages on this site (relative_url is applied, opens in same tab)
+#   tbd:          true (with url "#") for links that aren't live yet
 
-- title: "Choose and install a Wallet App"
-  subtitle: "Wallet apps to get, store, and spend Zcash"
-  url: "https://openzcash.org/wallets/"
-  icon: "wallet"
+- title: "Guides for buyers"
+  description: "Get Zcash and spend it without being tracked."
+  links:
+    - title: "Get started with surveillance-free spending"
+      subtitle: "Learn how to buy, shield, and spend Zcash"
+      url: "/guides/for-buyers/quick-start/"
+      internal: true
+      icon: "shopping-bag"
 
-- title: "Sellers: Get paid privately"
-  subtitle: "Get set up to accept deposits or full payments from buyers"
-  url: "/guides/for-sellers/swap-deposit/"
-  icon: "storefront"
+    - title: "Spending crypto for your real life"
+      subtitle: "Learn how to spend the crypto you already have at merchants, on gift cards, and more"
+      url: "/guides/for-buyers/spending-crypto/"
+      internal: true
+      icon: "credit-card"
 
-- title: "Buyers: surveillance-free spending"
-  subtitle: "Learn how to buy, shield, and spend Zcash"
-  url: "/guides/for-buyers/quick-start/"
-  icon: "book"
+- title: "Guides for sellers"
+  description: "Get paid, and pay for your work, privately."
+  links:
+    - title: "Getting paid privately"
+      subtitle: "Get set up to accept deposits or full payments from buyers"
+      url: "/guides/for-sellers/swap-deposit/"
+      internal: true
+      icon: "storefront"
 
-- title: "Sex workers: Pay for an (escorting) ad anonymously"
-  subtitle: "Learn how to buy, shield, and pay any Bitcoin address with CrossPay"
-  url: "/guides/for-sellers/paying-for-your-ad/"
-  icon: "book"
+    - title: "Sex workers: Pay (for an escorting ad) with crypto, anonymously"
+      subtitle: "Learn how to buy, shield, and pay any Bitcoin address with CrossPay"
+      url: "/guides/for-sellers/paying-for-your-ad/"
+      internal: true
+      icon: "eye-off"
 
-- title: "Accept Zcash at Your Business"
-  subtitle: "CipherPay merchant & point-of-sale tools"
-  url: "https://cipherpay.app"
-  icon: "pos"
+- title: "Businesses & merch"
+  links:
+    - title: "Accept Zcash at Your Business"
+      subtitle: "CipherPay merchant & point-of-sale tools"
+      url: "https://cipherpay.app"
+      icon: "pos"
 
-- title: "ZECsy Merch"
-  subtitle: "Buy ZECsy merch with ZEC"
-  url: "#"
-  icon: "shirt"
-  tbd: true
+    - title: "ZECsy Merch"
+      subtitle: "Buy ZECsy merch with ZEC"
+      url: "#"
+      icon: "shirt"
+      tbd: true
 
-- title: "Find Zcash Friends Near You"
-  subtitle: "Meetups, communities & orgs around the world"
-  url: "https://openzcash.org/communities"
-  icon: "pin"
+- title: "Community"
+  links:
+    - title: "Find Zcash Friends Near You"
+      subtitle: "Meetups, communities & orgs around the world"
+      url: "https://openzcash.org/communities"
+      icon: "pin"
+
+    - title: "Explore more software and wallet apps"
+      subtitle: "Wallet apps to get, store, and spend Zcash"
+      url: "https://openzcash.org/wallets/"
+      icon: "wallet"
