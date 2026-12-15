@@ -30,10 +30,10 @@ directory:
 donation:
   uaddress: "u1h5fraxzvzpsh40g4lcj8xlnhlcd6jvwu2nd8ekjxk9zwcglnpesum5dgycpuw8cnyse9w2xghjukgune9es5tke2lmcuz90jdgu2qxa0"
   tiers:
-    - amount: "50"
+    - amount: "75"
       currency: USD
       currency_symbol: "$"
-      text: "Student tuition for a ZECsy workshop"
+      text: "Student tuition for a ZECsy workshop; covers starter ZEC and attendance"
     - amount: "500"
       currency: USD
       currency_symbol: "$"
@@ -42,7 +42,7 @@ donation:
       currency: USD
       currency_symbol: "$"
       text: "Fully covers travel, venue, and tuition for 30 students in a US city"
-    - amount: "2"
+    - amount: "10"
       currency: USD
       currency_symbol: "$"
       text: "Any small amount helps us reach the users who need financial education"
