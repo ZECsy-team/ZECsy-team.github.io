@@ -137,12 +137,10 @@ layout: default
 
 <section id="donate" class="donate" aria-label="Donate">
     <h2 class="donate__title">Donate ZEC</h2>
-    <p class="donate__blurb">{{ site.donation.label }}</p>
+    <p class="donate__blurb">Support ZECsy with shielded ZEC</p>
 
-    {% if site.donation.description %}
-    <p class="donate__description">{{ site.donation.description | markdownify }}</p>
+    <p class="donate__description">We also host workshops for at-risk communities, leveraging credible messengers in the local communities. We provide students with a small amount of starter ZEC during the class to practice trades, swaps, and off-ramping.</p>
     <p class="donate__description">Donate to support the ZECsy initiative using the options below, or use the Zcash donation/message option to send a personal donation to a specific <a href="#zecsy-team-members">ZECsy team member</a> with a private memo. We appreciate your support!</p>
-    {% endif %}
 
     {% if site.donation.tiers %}
     <ul class="donate__tiers">

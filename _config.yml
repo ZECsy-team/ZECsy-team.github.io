@@ -29,12 +29,6 @@ directory:
 # Donation settings
 donation:
   uaddress: "u1h5fraxzvzpsh40g4lcj8xlnhlcd6jvwu2nd8ekjxk9zwcglnpesum5dgycpuw8cnyse9w2xghjukgune9es5tke2lmcuz90jdgu2qxa0"
-  label: "Support ZECsy with shielded ZEC"
-  description: >-
-    We also host workshops for at-risk communities, leveraging credible
-    messengers in the local communities. We provide students with a small
-    amount of starter ZEC during the class to practice trades, swaps, and
-    off-ramping.
   tiers:
     - amount: "50"
       currency: USD
