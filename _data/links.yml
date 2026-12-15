@@ -49,6 +49,11 @@
       url: "https://cipherpay.app"
       icon: "pos"
 
+    - title: "Find businesses that accept Zcash"
+      subtitle: "Map of brick-and-mortar and online merchants who take ZEC"
+      url: "https://ZECMap.com"
+      icon: "map"
+
     - title: "ZECsy Merch"
       subtitle: "Buy ZECsy merch with ZEC"
       url: "#"
