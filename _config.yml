@@ -12,9 +12,6 @@ description: >-
 url: "https://zecsy.com"
 baseurl: ""
 
-# Social / meta
-twitter_handle: ""   # e.g. "zecsy" (without the @)
-
 # Events
 # Once the ZECsy Luma calendar exists, paste its embed URL here
 # (Luma: open your calendar -> Settings -> Embed -> copy the iframe src).
