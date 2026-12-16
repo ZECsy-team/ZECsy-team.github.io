@@ -1,0 +1,14 @@
+{% comment %}
+This include is for the `<head>` of a page where the Open Graph
+Image URL is inserted dynamically.
+{% endcomment -%}
+
+{%- capture output -%}
+{%- assign url = include.url | default: page.featured_image.url | default: site.featured_image.url -%}
+{%- if url contains "https://" -%}
+    {{- url -}}
+{%- else -%}
+    {{- url | relative_url | prepend: site.url -}}
+{%- endif -%}
+{%- endcapture -%}
+{{- output -}}

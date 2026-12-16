@@ -1,4 +1,7 @@
 # Site settings
+url: "https://zecsy.com"
+baseurl: ""
+
 title: ZECsy
 tagline: Supporting sex workers in using surveillance-free money
 description: >-
@@ -8,9 +11,8 @@ description: >-
   resist and circumvent financial discrimination, cryptocurrency scams, and surveillance
   risks. Find our guides, app recommendations, merchant tools, merch, and upcoming events
   — all in one place.
-
-url: "https://zecsy.com"
-baseurl: ""
+featured_image:
+  url: /assets/img/team.jpg
 
 # Events
 # Once the ZECsy Luma calendar exists, paste its embed URL here
