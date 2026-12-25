@@ -97,6 +97,9 @@ layout: default
             </a>
             {% endfor %}
         </div>
+        {% if group.footer %}
+        <p class="link-group__description"><small>{{ group.footer | markdownify }}</small></p>
+        {% endif %}
     </section>
     {% endfor %}
 </nav>

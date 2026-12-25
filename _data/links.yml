@@ -14,6 +14,9 @@
 
 - title: "Guides for buyers"
   description: "Get Zcash and spend it without being tracked."
+  footer: >-
+    [Detailed guides for buyers](https://VioletRollergirl.com/resources/for-clients/using-cryptocurrency/)
+    courtesy Violet Rollergirl.
   links:
     - title: "Get started with surveillance-free spending"
       subtitle: "Learn how to buy, shield, and spend Zcash"
@@ -29,6 +32,9 @@
 
 - title: "Guides for sellers"
   description: "Get paid, and pay for your work, privately."
+  footer: >-
+    [Detailed guides for sellers](https://VioletRollergirl.com/resources/for-providers/using-cryptocurrency/)
+    courtesy Violet Rollergirl.
   links:
     - title: "Getting paid privately"
       subtitle: "Get set up to accept deposits or full payments from buyers"
